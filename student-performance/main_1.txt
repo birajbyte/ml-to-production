@@ -1,0 +1,39 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+import joblib
+import pandas as pd
+
+app = FastAPI()
+
+model = joblib.load("student_model.pkl")
+scaler = joblib.load("student_scaler.pkl")
+
+
+class Student(BaseModel):
+    hours_studied: float
+    attendance: float
+    prev_marks: float
+
+
+@app.get("/")
+def home():
+    return {"message": "Student Performance Prediction API"}
+
+
+@app.post("/predict")
+def predict(data: Student):
+
+    input_data = pd.DataFrame([{
+        "hours_studied": data.hours_studied,
+        "attendance": data.attendance,
+        "prev_marks": data.prev_marks
+    }])
+
+    scaled_data = scaler.transform(input_data)
+
+    prediction = model.predict(scaled_data)[0]
+
+    return {
+        "prediction": int(prediction),
+        "result": "Pass" if prediction == 1 else "Fail"
+    }
