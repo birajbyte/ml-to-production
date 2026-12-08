@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>Student Performance Predictor</h1>
+            <p>Enter your academic details to predict your result.</p>
+
+            <form id="predictionForm">
+
+                <label for="hours_studies">Hours Studied</label>
+                <input
+                    type="number"
+                    id="hours_studied"
+                    min="0"
+                    max="24"
+                    step="any"
+                    required
+                >
+
+                <label for="attendance">Attendance (%)</label>
+                <input
+                    type="number"
+                    id="attendance"
+                    min="0"
+                    max="100"
+                    step="any"
+                    required
+                >
+
+                <label for="prev_marks">Previous Marks</label>
+                <input
+                    type="number"
+                    id="prev_marks"
+                    min="0"
+                    max="100"
+                    step="any"
+                    required
+                >
+
+                <button type="submit" id="predictBtn">
+                    Predict Result
+                </button>
+            </form>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
